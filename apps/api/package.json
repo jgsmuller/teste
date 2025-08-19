@@ -1,0 +1,29 @@
+{
+  "name": "marketplace-api",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "build": "nest build",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "10.3.7",
+    "@nestjs/core": "10.3.7",
+    "@nestjs/platform-express": "10.3.7",
+    "@prisma/client": "5.17.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "10.4.4",
+    "@nestjs/schematics": "10.1.1",
+    "@nestjs/testing": "10.3.7",
+    "prisma": "5.17.0",
+    "typescript": "5.4.5"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+.vercel/
+coverage/
+.env
+.env.*
+.DS_Store
+infra/pgdata/
+prisma/dev.db

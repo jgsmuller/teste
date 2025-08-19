@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Supplier {
+  id           String        @id @default(cuid())
+  name         String
+  country      String
+  verified     Boolean       @default(false)
+  rating       Float?
+  tags         String[]
+  certificates Certificate[]
+  products     Product[]
+  orders       Order[]       // <- lado oposto
+  createdAt    DateTime      @default(now())
+}
+
+model Certificate {
+  id         String   @id @default(cuid())
+  name       String
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  supplierId String
+}
+
+model Product {
+  id         String   @id @default(cuid())
+  name       String
+  priceUsd   Float
+  moq        Int
+  certs      String[]
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  supplierId String
+  orders     Order[]  // <- lado oposto
+}
+
+model Order {
+  id         String   @id @default(cuid())
+  supplierId String
+  productId  String
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  product    Product  @relation(fields: [productId], references: [id])
+  quantity   Int
+  escrow     Boolean  @default(true)
+  extras     String[]
+  status     String   @default("Producao")
+  createdAt  DateTime @default(now())
+}
